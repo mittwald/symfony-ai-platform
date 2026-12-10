@@ -42,7 +42,7 @@ is the piece that supplies the model backend.
 | Requirement | Version / notes |
 |-------------|-----------------|
 | PHP | 8.2 or newer |
-| `symfony/ai-platform` | `^0.13` (installed automatically) |
+| `symfony/ai-platform` | `^0.13 \|\| ^0.14 \|\| ^0.15` (installed automatically) |
 | `symfony/http-client` | `^7.3 \|\| ^8.0` (installed automatically) |
 | `symfony/mime` | `^7.3 \|\| ^8.0` (installed automatically) |
 | API key | A mittwald AI Hosting API key — see [below](#getting-an-api-key) |
