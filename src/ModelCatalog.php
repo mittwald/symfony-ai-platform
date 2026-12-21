@@ -82,6 +82,41 @@ final class ModelCatalog extends AbstractModelCatalog
                     Capability::THINKING,
                 ],
             ],
+            'Qwen4-35B-A3B-NVFP4' => [
+                'class' => ChatModel::class,
+                'capabilities' => [
+                    Capability::INPUT_MESSAGES,
+                    Capability::INPUT_TEXT,
+                    Capability::INPUT_IMAGE,
+                    Capability::OUTPUT_TEXT,
+                    Capability::OUTPUT_STREAMING,
+                    Capability::TOOL_CALLING,
+                    Capability::THINKING,
+                ],
+            ],
+            'Kolibri-1.1' => [
+                'class' => ChatModel::class,
+                'capabilities' => [
+                    Capability::INPUT_MESSAGES,
+                    Capability::INPUT_TEXT,
+                    Capability::OUTPUT_TEXT,
+                    Capability::OUTPUT_STREAMING,
+                    Capability::TOOL_CALLING,
+                    Capability::THINKING,
+                ],
+            ],
+            'DeepSeek-V4.1-Flash-1214' => [
+                'class' => ChatModel::class,
+                'capabilities' => [
+                    Capability::INPUT_MESSAGES,
+                    Capability::INPUT_TEXT,
+                    Capability::INPUT_IMAGE,
+                    Capability::OUTPUT_TEXT,
+                    Capability::OUTPUT_STREAMING,
+                    Capability::TOOL_CALLING,
+                    Capability::THINKING,
+                ],
+            ],
             'GLM-OCR' => [
                 'class' => ChatModel::class,
                 'capabilities' => [
@@ -100,6 +135,13 @@ final class ModelCatalog extends AbstractModelCatalog
                 ],
             ],
             'whisper-large-v3-turbo' => [
+                'class' => WhisperModel::class,
+                'capabilities' => [
+                    Capability::INPUT_AUDIO,
+                    Capability::SPEECH_TO_TEXT,
+                ],
+            ],
+            'cohere-transcribe-2.0' => [
                 'class' => WhisperModel::class,
                 'capabilities' => [
                     Capability::INPUT_AUDIO,

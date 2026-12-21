@@ -10,6 +10,10 @@
     "openai",
     "mistral",
     "qwen3",
+    "qwen4",
+    "deepseek",
+    "kolibri",
+    "cohere",
     "whisper",
     "glm"
   ],
