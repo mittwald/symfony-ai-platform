@@ -13,8 +13,8 @@ provider into that API.
 
 This package is the bridge for
 [**mittwald AI Hosting**](https://developer.mittwald.de/docs/v2/platform/aihosting/introduction/),
-which serves models such as GPT-OSS, Qwen, Ministral, Whisper and GLM over an
-OpenAI-compatible API. Installing it lets you:
+which serves models such as GPT-OSS, Qwen, DeepSeek, Ministral, Kolibri,
+Cohere, Whisper and GLM over an OpenAI-compatible API. Installing it lets you:
 
 - **Use mittwald-hosted models through the standard Symfony AI interfaces** —
   for chat and embeddings, the same code that talks to the OpenAI or Anthropic
@@ -216,9 +216,13 @@ documentation is the authoritative list of what the API currently serves.
 | `Qwen3.6-35B-A3B-FP8` | Text, Image, Tool Calling, Streaming, Reasoning |
 | `Qwen3.5-0.8B` | Text, Tool Calling, Streaming, Reasoning |
 | `Qwen3.8-27B-NVFP4` | Text, Image, Tool Calling, Reasoning, Streaming |
+| `Qwen4-35B-A3B-NVFP4` | Text, Image, Tool Calling, Reasoning, Streaming |
+| `Kolibri-1.1` | Text, Tool Calling, Reasoning, Streaming |
+| `DeepSeek-V4.1-Flash-1214` | Text, Image, Tool Calling, Reasoning, Streaming |
 | `GLM-OCR` | Text, Image, PDF |
 | `Qwen3-Embedding-8B` | Embeddings |
 | `whisper-large-v3-turbo` | Speech-to-Text |
+| `cohere-transcribe-2.0` | Speech-to-Text |
 | `Qwen3-VL-Reranker-2B` | Text, Image, Reranking |
 | `Qwen3-TTS-12Hz-1.7B-CustomVoice` | Text-to-Speech |
 

@@ -26,9 +26,13 @@ final class ModelCatalogTest extends TestCase
         yield 'Qwen3.6-35B-A3B-FP8' => ['Qwen3.6-35B-A3B-FP8', ChatModel::class];
         yield 'Qwen3.5-0.8B' => ['Qwen3.5-0.8B', ChatModel::class];
         yield 'Qwen3.8-27B-NVFP4' => ['Qwen3.8-27B-NVFP4', ChatModel::class];
+        yield 'Qwen4-35B-A3B-NVFP4' => ['Qwen4-35B-A3B-NVFP4', ChatModel::class];
+        yield 'Kolibri-1.1' => ['Kolibri-1.1', ChatModel::class];
+        yield 'DeepSeek-V4.1-Flash-1214' => ['DeepSeek-V4.1-Flash-1214', ChatModel::class];
         yield 'GLM-OCR' => ['GLM-OCR', ChatModel::class];
         yield 'Qwen3-Embedding-8B' => ['Qwen3-Embedding-8B', EmbeddingModel::class];
         yield 'whisper-large-v3-turbo' => ['whisper-large-v3-turbo', WhisperModel::class];
+        yield 'cohere-transcribe-2.0' => ['cohere-transcribe-2.0', WhisperModel::class];
         yield 'Qwen3-VL-Reranker-2B' => ['Qwen3-VL-Reranker-2B', RerankModel::class];
         yield 'Qwen3-TTS-12Hz-1.7B-CustomVoice' => ['Qwen3-TTS-12Hz-1.7B-CustomVoice', TextToSpeechModel::class];
     }
@@ -79,6 +83,20 @@ final class ModelCatalogTest extends TestCase
 
         self::assertTrue($catalog->getModel('Qwen3.5-122B-A10B-FP8')->supports(Capability::THINKING));
         self::assertTrue($catalog->getModel('gpt-oss-120b')->supports(Capability::THINKING));
+        self::assertTrue($catalog->getModel('Qwen4-35B-A3B-NVFP4')->supports(Capability::THINKING));
+        self::assertTrue($catalog->getModel('Kolibri-1.1')->supports(Capability::THINKING));
+        self::assertTrue($catalog->getModel('DeepSeek-V4.1-Flash-1214')->supports(Capability::THINKING));
+    }
+
+    public function testVisionCapableChatModelsExposeImageInput(): void
+    {
+        $catalog = new ModelCatalog();
+
+        self::assertTrue($catalog->getModel('Qwen4-35B-A3B-NVFP4')->supports(Capability::INPUT_IMAGE));
+        self::assertTrue($catalog->getModel('DeepSeek-V4.1-Flash-1214')->supports(Capability::INPUT_IMAGE));
+
+        // Kolibri-1.1 is text-only per its modality column.
+        self::assertFalse($catalog->getModel('Kolibri-1.1')->supports(Capability::INPUT_IMAGE));
     }
 
     public function testGlmOcrSupportsPdfInput(): void
@@ -128,6 +146,12 @@ final class ModelCatalogTest extends TestCase
 
         self::assertTrue($model->supports(Capability::SPEECH_TO_TEXT));
         self::assertTrue($model->supports(Capability::INPUT_AUDIO));
+
+        // cohere-transcribe-2.0 serves the same /v1/audio/transcriptions endpoint.
+        $cohere = $catalog->getModel('cohere-transcribe-2.0');
+
+        self::assertTrue($cohere->supports(Capability::SPEECH_TO_TEXT));
+        self::assertTrue($cohere->supports(Capability::INPUT_AUDIO));
     }
 
     public function testUnknownModelThrowsModelNotFoundException(): void

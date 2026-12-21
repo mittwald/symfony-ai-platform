@@ -2,6 +2,7 @@
 
 namespace Mittwald\Symfony\AI\Platform\Bridge\Tests\Integration;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use Symfony\AI\Platform\Message\Message;
 use Symfony\AI\Platform\Message\MessageBag;
@@ -45,5 +46,32 @@ final class ChatIntegrationTest extends AbstractIntegrationTestCase
 
         self::assertNotEmpty($chunks);
         self::assertNotSame('', trim(implode('', $chunks)));
+    }
+
+    /**
+     * @return iterable<string, array{0: string}>
+     */
+    public static function newChatModelProvider(): iterable
+    {
+        yield 'Qwen4-35B-A3B-NVFP4' => ['Qwen4-35B-A3B-NVFP4'];
+        yield 'Kolibri-1.1' => ['Kolibri-1.1'];
+        yield 'DeepSeek-V4.1-Flash-1214' => ['DeepSeek-V4.1-Flash-1214'];
+    }
+
+    #[DataProvider('newChatModelProvider')]
+    public function testNewChatModelReturnsText(string $modelName): void
+    {
+        $platform = $this->createPlatform();
+
+        $result = $platform->invoke(
+            $modelName,
+            new MessageBag(Message::ofUser('Reply with exactly one word: pong')),
+            // All three are reasoning models: a low budget can be entirely
+            // consumed by hidden reasoning tokens before any visible content.
+            ['max_tokens' => 300],
+        )->getResult();
+
+        self::assertInstanceOf(TextResult::class, $result);
+        self::assertNotSame('', trim($result->getContent()));
     }
 }
