@@ -21,4 +21,24 @@ final class WhisperIntegrationTest extends AbstractIntegrationTestCase
 
         self::assertInstanceOf(TextResult::class, $result);
     }
+
+    public function testCohereTranscribeReturnsTextResult(): void
+    {
+        $platform = $this->createPlatform();
+
+        $result = $platform->invoke('cohere-transcribe-2.0', __DIR__.'/fixtures/sample.wav')->getResult();
+
+        self::assertInstanceOf(TextResult::class, $result);
+    }
+
+    public function testCohereTranscribeAliasReturnsTextResult(): void
+    {
+        $platform = $this->createPlatform();
+
+        // cohere-transcribe-03-2026 is the documented alias that mittwald
+        // proxies to cohere-transcribe-2.0.
+        $result = $platform->invoke('cohere-transcribe-03-2026', __DIR__.'/fixtures/sample.wav')->getResult();
+
+        self::assertInstanceOf(TextResult::class, $result);
+    }
 }

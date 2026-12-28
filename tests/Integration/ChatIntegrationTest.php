@@ -27,6 +27,54 @@ final class ChatIntegrationTest extends AbstractIntegrationTestCase
         self::assertNotSame('', trim($result->getContent()));
     }
 
+    public function testQwen4ChatCompletionReturnsText(): void
+    {
+        $platform = $this->createPlatform();
+
+        $result = $platform->invoke(
+            'Qwen4-35B-A3B-NVFP4',
+            new MessageBag(Message::ofUser('Reply with exactly one word: pong')),
+            // Thinking is on by default; switch it off so the small max_tokens
+            // budget is spent on visible content instead of reasoning tokens.
+            ['max_tokens' => 256, 'chat_template_kwargs' => ['reasoning_effort' => 'off']],
+        )->getResult();
+
+        self::assertInstanceOf(TextResult::class, $result);
+        self::assertNotSame('', trim($result->getContent()));
+    }
+
+    public function testKolibriChatCompletionReturnsText(): void
+    {
+        $platform = $this->createPlatform();
+
+        $result = $platform->invoke(
+            'Kolibri-1.1',
+            new MessageBag(Message::ofUser('Reply with exactly one word: pong')),
+            // Thinking is on by default; switch it off so the small max_tokens
+            // budget is spent on visible content instead of reasoning tokens.
+            ['max_tokens' => 256, 'chat_template_kwargs' => ['enable_thinking' => false]],
+        )->getResult();
+
+        self::assertInstanceOf(TextResult::class, $result);
+        self::assertNotSame('', trim($result->getContent()));
+    }
+
+    public function testDeepSeekChatCompletionReturnsText(): void
+    {
+        $platform = $this->createPlatform();
+
+        $result = $platform->invoke(
+            'DeepSeek-V4.1-Flash-1214',
+            new MessageBag(Message::ofUser('Reply with exactly one word: pong')),
+            // Thinking is on by default; switch it off so the small max_tokens
+            // budget is spent on visible content instead of reasoning tokens.
+            ['max_tokens' => 256, 'chat_template_kwargs' => ['reasoning_effort' => 'none']],
+        )->getResult();
+
+        self::assertInstanceOf(TextResult::class, $result);
+        self::assertNotSame('', trim($result->getContent()));
+    }
+
     public function testStreamingChatCompletionYieldsTextDeltas(): void
     {
         $platform = $this->createPlatform();
